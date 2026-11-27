@@ -11,6 +11,8 @@ spec:
   service:
     {{- toYaml . | nindent 4 }}
   {{- end }}
+  monitoring:
+    enabled: true
   {{- if $ingressEnabled }}
   ingress:
     deploy: {{ .Values.ingress.deploy }}
