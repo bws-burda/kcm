@@ -8,7 +8,6 @@ spec:
       flavor: {{ .Values.flavor  | quote }}
       identityRef:
         name: {{ .Values.clusterIdentity.name  | quote }}
-        region: {{ .Values.identityRef.region  | quote }}
         cloudName: {{ .Values.identityRef.cloudName | quote }}
       image:
         filter:

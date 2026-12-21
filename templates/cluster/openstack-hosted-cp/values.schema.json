@@ -272,8 +272,7 @@
       "description": "OpenStack cluster identity object reference",
       "type": "object",
       "required": [
-        "cloudName",
-        "region"
+        "cloudName"
       ],
       "properties": {
         "caCert": {
@@ -292,10 +291,6 @@
         },
         "cloudName": {
           "description": "Name of the entry in the clouds.yaml file to use",
-          "type": "string"
-        },
-        "region": {
-          "description": "OpenStack region",
           "type": "string"
         }
       }
