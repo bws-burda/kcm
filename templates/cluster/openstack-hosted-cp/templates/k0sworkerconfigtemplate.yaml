@@ -48,8 +48,32 @@ spec:
       version: {{ .Values.k0s.version  | quote }}
       args:
       - --enable-cloud-provider
-      - --kubelet-extra-args="--cloud-provider=external --fail-cgroupv1=false"
-      - --debug=true
+      - --kubelet-extra-args="--cloud-provider=external"
       {{- range $arg := .Values.k0s.workerArgs }}
       - {{ toYaml $arg }}
       {{- end }}
+      k0sInstallDir: /opt/bin
+      useSystemHostname: false
+      provisioner:
+        type: ignition
+        ignition:
+          variant: flatcar
+          version: 1.1.0
+          additionalConfig: |
+            variant: flatcar
+            version: 1.1.0
+            kernel_arguments:
+              should_not_exist:
+                - flatcar.autologin
+            systemd:
+              units:
+                - name: systemd-sysupdate-reboot.service
+                  mask: true
+                - name: systemd-sysupdate-reboot.timer
+                  mask: true
+                - name: update-engine.service
+                  mask: true
+                - name: locksmithd.service
+                  mask: true
+                - name: containerd.service
+                  mask: true
