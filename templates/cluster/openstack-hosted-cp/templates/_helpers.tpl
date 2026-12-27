@@ -3,7 +3,7 @@
 {{- end }}
 
 {{- define "openstackmachinetemplate.name" -}}
-    {{- include "cluster.name" . }}-mt-{{ .Values.image | toString | sha256sum | trunc 8 }}
+    {{- include "cluster.name" .root }}-mt-{{ .image | toString | sha256sum | trunc 8 }}
 {{- end }}
 
 {{- define "k0smotroncontrolplane.name" -}}

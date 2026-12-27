@@ -90,10 +90,9 @@ network: # @schema description: The reference to OpenStack network; type: object
 sshKeyName: "" # @schema description: SSH public key for accessing nodes; type: string
 providerID: "" # @schema description: Unique ID for the instance provider; type: [string, null]
 flavor: "" # @schema description: OpenStack flavor for instance size; type: string; required: true
-image: # @schema description: Image configuration; type: object
-  filter: # @schema description: Filter describes a query for an image. If specified, the combination of name and tags must return a single matching image or an error will be raised; type: object
-    name: "" # @schema description: Name of the image; type: string
-    tags: [] # @schema description: The tags associated with the desired image; type: array; item: string
+images: # @schema description: Image configuration; type: object
+  current: "" # @schema description: Name of the image to use for machine deployment; type: string
+  available: [] # @schema description: List of all available images, generates a machine template for each, must include the current image; type: array; item: string
 rootVolume: {} # @schema description: The volume metadata to boot from; type: object
 additionalBlockDevices: [] # @schema description: AdditionalBlockDevices is a list of specifications for additional block devices to attach to the server instance; type: array; item: object
 ports: # @schema description: Ports to be attached to the server instance; type: array; item: object; required: true

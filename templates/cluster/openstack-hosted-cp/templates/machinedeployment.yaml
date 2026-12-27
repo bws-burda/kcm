@@ -52,6 +52,6 @@ spec:
       infrastructureRef:
         apiGroup: infrastructure.cluster.x-k8s.io
         kind: OpenStackMachineTemplate
-        name: {{ include "openstackmachinetemplate.name" $ }}
+        name: {{ include "openstackmachinetemplate.name" (dict "root" $ "image" $.Values.images.current) }}
 {{- end }}
 {{- end }}

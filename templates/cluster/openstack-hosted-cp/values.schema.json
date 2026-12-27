@@ -259,6 +259,21 @@
         }
       }
     },
+    "extraWorkerConfig": {
+      "description": "List of extra files to upload to the worker",
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "failureDomains": {
+      "description": "List of failure domains",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string"
+      }
+    },
     "flavor": {
       "description": "OpenStack flavor for instance size",
       "type": "string"
@@ -295,26 +310,20 @@
         }
       }
     },
-    "image": {
+    "images": {
       "description": "Image configuration",
       "type": "object",
       "properties": {
-        "filter": {
-          "description": "Filter describes a query for an image. If specified, the combination of name and tags must return a single matching image or an error will be raised",
-          "type": "object",
-          "properties": {
-            "name": {
-              "description": "Name of the image",
-              "type": "string"
-            },
-            "tags": {
-              "description": "The tags associated with the desired image",
-              "type": "array",
-              "items": {
-                "type": "string"
-              }
-            }
+        "available": {
+          "description": "List of all available images, generates a machine template for each, must include the current image",
+          "type": "array",
+          "items": {
+            "type": "string"
           }
+        },
+        "current": {
+          "description": "Name of the image to use for machine deployment",
+          "type": "string"
         }
       }
     },
